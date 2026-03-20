@@ -1,0 +1,28 @@
+@baseUrl = http://127.0.0.1:8000/api/v1
+
+### Chat - 初回
+POST {{baseUrl}}/chat
+Content-Type: application/json
+
+{
+  "message": "部下の進捗が遅れている。どう関わるべき？",
+  "history": []
+}
+
+### Chat - 継続
+POST {{baseUrl}}/chat
+Content-Type: application/json
+
+{
+  "message": "理詰めで詰めるのは良くない？",
+  "history": [
+    {
+      "role": "user",
+      "content": "部下の進捗が遅れている。どう関わるべき？"
+    },
+    {
+      "role": "assistant",
+      "content": "まず状況を整理したいです..."
+    }
+  ]
+}

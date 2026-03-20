@@ -1,0 +1,67 @@
+llm-decision-app/
+├── frontend/         # Nuxt（Chat UI）
+├── backend/          # FastAPI
+├── infra/            # DB / Docker / 設定
+├── docs/             # 設計メモ
+└── README.md
+
+
+backend/
+├── app/
+│   ├── main.py
+│
+│   ├── api/                  # 入口（HTTP）
+│   │   └── v1/
+│   │       ├── chat.py       # 壁打ち（深掘り）
+│   │       ├── training.py   # トレーニング
+│   │       ├── review.py     # 振り返り
+│   │       └── support.py    # 実戦支援（RAG）
+│
+│   ├── domain/               # ★ビジネスロジック（超重要）
+│   │   ├── training/
+│   │   │   ├── service.py
+│   │   │   └── model.py
+│   │   │
+│   │   ├── review/
+│   │   │   ├── service.py
+│   │   │   └── model.py
+│   │   │
+│   │   ├── support/
+│   │   │   ├── service.py
+│   │   │   └── model.py
+│   │   │
+│   │   └── chat/
+│   │       ├── service.py    # 壁打ちロジック
+│   │       └── model.py
+│
+│   ├── infra/                # 外部依存
+│   │   ├── ollama/
+│   │   │   ├── client.py     # Ollama APIラッパー
+│   │   │   └── prompt.py     # プロンプト管理
+│   │   │
+│   │   ├── vector_db/
+│   │   │   ├── chroma.py
+│   │   │   └── schema.py
+│   │   │
+│   │   └── db/
+│   │       ├── session.py
+│   │       └── models.py     # SQL（ログ管理）
+│
+│   ├── usecase/              # ★アプリケーションロジック
+│   │   ├── training.py
+│   │   ├── review.py
+│   │   ├── support.py
+│   │   └── chat.py
+│
+│   ├── schemas/              # Pydantic
+│   │   ├── training.py
+│   │   ├── review.py
+│   │   └── chat.py
+│
+│   └── core/                 # 共通
+│       ├── config.py
+│       ├── logger.py
+│       └── utils.py
+│
+├── tests/
+└── requirements.txt
